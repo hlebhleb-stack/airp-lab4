@@ -6,6 +6,7 @@ param(
  [string]$Group = 'lab4-group'
 )
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
 $Root = Split-Path $PSScriptRoot -Parent
 $Tools = Join-Path $Root '.tools'
 $State = Join-Path $Root '.windows'
@@ -24,7 +25,9 @@ function Get-Download($Entry, $Folder) {
  if (-not $expected) { $algorithm = 'SHA512'; $expected = $Entry.sha512 }
  if ((Test-Path $file) -and (Get-FileHash $file -Algorithm $algorithm).Hash -ieq $expected) { return $file }
  Write-Host ('Downloading ' + $Entry.name)
- Invoke-WebRequest -UseBasicParsing -Uri $Entry.url -OutFile ($file + '.partial')
+ $client = New-Object Net.WebClient
+ $client.Headers.Add('User-Agent', 'airp-lab4-setup')
+ try { $client.DownloadFile($Entry.url, ($file + '.partial')) } finally { $client.Dispose() }
  if ((Get-FileHash ($file + '.partial') -Algorithm $algorithm).Hash -ine $expected) { throw ('Checksum mismatch: ' + $Entry.name) }
  Move-Item -Force ($file + '.partial') $file
  return $file
@@ -46,9 +49,7 @@ function Use-Java {
 }
 function Setup {
  if ($IsWin -and -not (Test-Path (Join-Path $Tools 'java'))) {
-  $assets = Invoke-RestMethod 'https://api.adoptium.net/v3/assets/latest/17/hotspot?architecture=x64&image_type=jdk&os=windows'
-  $package = $assets[0].binary.package
-  $entry = [pscustomobject]@{ name=$package.name; url=$package.link; sha256=$package.checksum }
+  $entry = $Manifest | Where-Object name -like 'OpenJDK17U-jdk_x64_windows_hotspot_*.zip'
   $zip = Get-Download $entry (Join-Path $Tools 'downloads')
   Expand-Archive -Path $zip -DestinationPath (Join-Path $Tools 'java') -Force
  }
