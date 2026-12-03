@@ -3,6 +3,14 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - '.github/workflows/**'
+      - 'windows/**'
+      - 'server/**'
+      - 'client/**'
+      - 'kafka/**'
+      - 'verification/check-windows.ps1'
+      - 'team-*.sh' 
 jobs:
   windows:
     runs-on: windows-latest
