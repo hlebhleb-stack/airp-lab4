@@ -1,0 +1,1 @@
+<actions><action><actionName>run</actionName><goals><goal>compile</goal><goal>org.codehaus.mojo:exec-maven-plugin:3.5.0:exec</goal></goals><properties><exec.executable>java</exec.executable><exec.args>-classpath %classpath lab4.client.ServiceClient</exec.args></properties></action></actions>

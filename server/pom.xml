@@ -1,0 +1,14 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<modelVersion>4.0.0</modelVersion><groupId>lab4</groupId><artifactId>TimeService</artifactId><version>1.0</version><packaging>war</packaging>
+<properties><lab4.runner>bash</lab4.runner><lab4.runner.args>compile_run.sh --run-built</lab4.runner.args><maven.compiler.release>17</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
+<dependencies>
+<dependency><groupId>org.glassfish.jersey.containers</groupId><artifactId>jersey-container-servlet</artifactId><version>2.44</version></dependency>
+<dependency><groupId>org.glassfish.jersey.inject</groupId><artifactId>jersey-hk2</artifactId><version>2.44</version></dependency>
+<dependency><groupId>javax.ws.rs</groupId><artifactId>javax.ws.rs-api</artifactId><version>2.1.1</version></dependency>
+<dependency><groupId>javax.websocket</groupId><artifactId>javax.websocket-api</artifactId><version>1.1</version><scope>provided</scope></dependency>
+<dependency><groupId>javax.servlet</groupId><artifactId>javax.servlet-api</artifactId><version>3.1.0</version><scope>provided</scope></dependency>
+</dependencies>
+<build><sourceDirectory>src</sourceDirectory><finalName>TimeService</finalName><plugins>
+<plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.0</version></plugin>
+<plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-war-plugin</artifactId><version>3.4.0</version><configuration><warSourceDirectory>web</warSourceDirectory></configuration></plugin>
+</plugins></build><profiles><profile><id>windows-run</id><activation><os><family>Windows</family></os></activation><properties><lab4.runner>powershell.exe</lab4.runner><lab4.runner.args>-NoProfile -ExecutionPolicy Bypass -File ../windows/lab.ps1 -Action Server</lab4.runner.args></properties></profile></profiles></project>

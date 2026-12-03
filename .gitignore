@@ -1,0 +1,9 @@
+target/
+.tomcat/
+.runtime/
+out/
+.DS_Store
+.tools/
+.windows/
+.config/
+*.partial

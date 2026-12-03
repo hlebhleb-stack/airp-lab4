@@ -1,0 +1,23 @@
+name: Windows lab verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install local tools with checksum verification
+        shell: powershell
+        run: ./windows/lab.ps1 -Action Setup
+      - name: Test HTTP, WebSocket, three Kafka brokers and consumer crash
+        shell: powershell
+        run: ./verification/check-windows.ps1
+      - name: Save verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-lab-logs
+          path: .windows/**/*.log

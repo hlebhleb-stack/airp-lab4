@@ -1,0 +1,1 @@
+Браузер Chromium: HTTP, два участника WebSocket, автoоткрытие HTML по HTTP и WebSocket, examples/chat.xhtml — OK

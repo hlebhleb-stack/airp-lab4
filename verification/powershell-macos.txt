@@ -1,0 +1,16 @@
+PowerShell consumers BEFORE crash
+НАЗНАЧЕНЫ: [lab4-chat-0, lab4-chat-1]
+НАЗНАЧЕНЫ: [lab4-chat-2, lab4-chat-3]
+НАЗНАЧЕНЫ: [lab4-chat-4, lab4-chat-5]
+Введите сообщение. /quit — выход.
+Отправлено: partition=0, offset=1
+Отправлено: partition=1, offset=1
+Отправлено: partition=2, offset=0
+Отправлено: partition=3, offset=0
+Отправлено: partition=4, offset=1
+Отправлено: partition=5, offset=0
+
+PowerShell consumers AFTER crash
+НАЗНАЧЕНЫ: [lab4-chat-0, lab4-chat-1, lab4-chat-2]
+НАЗНАЧЕНЫ: [lab4-chat-3, lab4-chat-4, lab4-chat-5]
+PowerShell launcher + Java17-compatible clients + three Kafka brokers + delivery before and after crash — PASS on macOS

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru"><meta charset="UTF-8"><title>WebSocket ЛР4</title>
+<h1>WebSocket чат</h1>
+<p>Команды: time, dol, eu, calc 2+4*7, translate привет, html. Остальные сообщения идут в общий чат.</p>
+<p>Курсы dol и eu — фиксированные примеры методички.</p>
+<form id="form"><input id="message" aria-label="Сообщение" required maxlength="2000"><button id="send" disabled>Отправить</button></form>
+<p id="status">Подключение…</p><pre id="messages" style="white-space:pre-wrap"></pre>
+<script>
+const status = document.getElementById('status');
+const send = document.getElementById('send');
+const messages = document.getElementById('messages');
+const endpoint = new URL('websocket/chat', location.href);
+endpoint.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+let htmlWindow = null;
+const socket = new WebSocket(endpoint);
+socket.onopen = () => { status.textContent = 'Соединение открыто'; send.disabled = false; };
+socket.onclose = () => { status.textContent = 'Соединение закрыто. Обновите страницу для подключения.'; send.disabled = true; };
+socket.onerror = () => { status.textContent = 'Ошибка соединения'; };
+socket.onmessage = event => {
+    if (event.data.startsWith('HTML_FILE:')) {
+        const url = URL.createObjectURL(new Blob([event.data.substring(10)], {type:'text/html;charset=UTF-8'}));
+        if (htmlWindow && !htmlWindow.closed) htmlWindow.location.href = url;
+        const link = document.createElementNS('http://www.w3.org/1999/xhtml', 'a');
+        link.href = url; link.target = '_blank'; link.textContent = 'Открыть полученный HTML-файл';
+        const line = document.createElementNS('http://www.w3.org/1999/xhtml', 'p'); line.append(link); messages.append(line);
+    } else {
+        messages.append(document.createTextNode(event.data + '\n'));
+    }
+};
+document.getElementById('form').onsubmit = event => {
+    event.preventDefault();
+    const input = document.getElementById('message');
+    if (socket.readyState === WebSocket.OPEN) {
+        if (input.value.trim().toLowerCase() === 'html') htmlWindow = window.open('about:blank', '_blank');
+        socket.send(input.value); input.value = '';
+    }
+};
+</script></html>

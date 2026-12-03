@@ -1,0 +1,47 @@
+[
+  {
+    "name": "kafka-clients-3.7.2.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/apache/kafka/kafka-clients/3.7.2/kafka-clients-3.7.2.jar",
+    "sha256": "caac34d6f3e441621533e27ddd7e5fe9c316b048e21b7673a94235dec8a55bed"
+  },
+  {
+    "name": "slf4j-api-2.0.9.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar",
+    "sha256": "0818930dc8d7debb403204611691da58e49d42c50b6ffcfdce02dadb7c3c2b6c"
+  },
+  {
+    "name": "slf4j-simple-2.0.9.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-simple/2.0.9/slf4j-simple-2.0.9.jar",
+    "sha256": "71f9c6de6dbaec2d10caa303faf08c5e749be53b242896c64c96b7c6bb6d62dc"
+  },
+  {
+    "name": "apache-maven-3.9.9-bin.zip",
+    "url": "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.zip",
+    "sha512": "8beac8d11ef208f1e2a8df0682b9448a9a363d2ad13ca74af43705549e72e74c9378823bf689287801cbbfc2f6ea9596201d19ccacfdfb682ee8a2ff4c4418ba"
+  },
+  {
+    "name": "apache-tomcat-9.0.124.zip",
+    "url": "https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.124/bin/apache-tomcat-9.0.124.zip",
+    "sha512": "cfe11a042e5c3acc02ca4715ef80f3de599980e46729556be08e2a4078a61c9fed625cc804b1660b3bdae43f0aa75090cd72cde3e934405234a4fa52624020bc"
+  },
+  {
+    "name": "kafka_2.12-3.7.2.tgz",
+    "url": "https://archive.apache.org/dist/kafka/3.7.2/kafka_2.12-3.7.2.tgz",
+    "sha512": "cc0fa85ecdc30e954c5f55804d994fdaa2bc2b9e40d92c1006c3a3fb5358f2bed74dca3a99687ad6e5b65d4a290894dd39e6f9415d70c274be82e4d13b0517bc"
+  },
+  {
+    "name": "lz4-java-1.8.0.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar",
+    "sha256": "d74a3334fb35195009b338a951f918203d6bbca3d1d359033dc33edd1cadc9ef"
+  },
+  {
+    "name": "snappy-java-1.1.10.5.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/xerial/snappy/snappy-java/1.1.10.5/snappy-java-1.1.10.5.jar",
+    "sha256": "0f3f1857ed33116583f480b4df5c0218836c47bfbc9c6221c0d73f356decf37b"
+  },
+  {
+    "name": "zstd-jni-1.5.6-4.jar",
+    "url": "https://repo.maven.apache.org/maven2/com/github/luben/zstd-jni/1.5.6-4/zstd-jni-1.5.6-4.jar",
+    "sha256": "793ca8734aa15687e7e64564eab8b6ae9ee2720eae27aa663074682144b1c386"
+  }
+]
