@@ -55,7 +55,7 @@ try {
  $libs=Join-Path $root '.tools/client-libs/*'
  & $javac --release 17 -encoding UTF-8 -cp $libs -d $classes (Join-Path $root 'kafka/KafkaChat.java')
  if($LASTEXITCODE){throw 'Producer compile failed'}
- @('before-0','before-1','before-2','before-3','before-4','before-5','/quit') | & $java -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -Dorg.slf4j.simpleLogger.defaultLogLevel=warn -cp "$classes;$libs" KafkaChat producer CIProducer 'localhost:9092,localhost:9094,localhost:9096'
+ @('before-0','before-1','before-2','before-3','before-4','before-5','/quit') | & $java '-Dfile.encoding=UTF-8' '-Dsun.stdout.encoding=UTF-8' '-Dsun.stderr.encoding=UTF-8' '-Dorg.slf4j.simpleLogger.defaultLogLevel=warn' -cp "$classes;$libs" KafkaChat producer CIProducer 'localhost:9092,localhost:9094,localhost:9096'
  if($LASTEXITCODE){throw 'Producer failed'}
  Wait-For {
   $good=0;for($i=1;$i -le 3;$i++){if((Get-Content (Join-Path $logs "Consumer-CI$i.log") -Raw) -match 'before-'){$good++}};$good -eq 3
@@ -69,7 +69,7 @@ try {
    if($last -and ([regex]::Matches($last,'lab4-chat-')).Count -eq 3){$good++}
   };$good -eq 2
  } 'automatic rebalance after forced consumer crash' 60
- @('after-0','after-1','after-2','after-3','after-4','after-5','/quit') | & $java -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -Dorg.slf4j.simpleLogger.defaultLogLevel=warn -cp "$classes;$libs" KafkaChat producer CIProducer 'localhost:9092,localhost:9094,localhost:9096'
+ @('after-0','after-1','after-2','after-3','after-4','after-5','/quit') | & $java '-Dfile.encoding=UTF-8' '-Dsun.stdout.encoding=UTF-8' '-Dsun.stderr.encoding=UTF-8' '-Dorg.slf4j.simpleLogger.defaultLogLevel=warn' -cp "$classes;$libs" KafkaChat producer CIProducer 'localhost:9092,localhost:9094,localhost:9096'
  Wait-For {
   $good=0;for($i=1;$i -le 2;$i++){if((Get-Content (Join-Path $logs "Consumer-CI$i.log") -Raw) -match 'after-'){$good++}};$good -eq 2
  } 'delivery continued after crash' 30

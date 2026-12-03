@@ -10,7 +10,7 @@ on:
       - 'client/**'
       - 'kafka/**'
       - 'verification/check-windows.ps1'
-      - 'team-*.sh' 
+      - 'team-*.sh'
 jobs:
   windows:
     runs-on: windows-latest
