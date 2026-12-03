@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-server="${1:-}"
+server="${1:-$(ipconfig getifaddr en0 2>/dev/null || true)}"
 if [[ ! "$server" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]; then
- echo 'Usage: bash team-host.sh YOUR_TAILSCALE_IP'; exit 1
+ echo 'Usage: bash team-host.sh YOUR_WIFI_IP'; exit 1
 fi
 mkdir -p .config
 printf '%s\n' "$server" > .config/team-server
