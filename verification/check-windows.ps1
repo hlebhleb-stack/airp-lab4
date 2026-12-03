@@ -35,6 +35,15 @@ try {
  }
  $ws.Dispose();if (-not $found) {throw 'WebSocket result missing'}
  Write-Host 'PASS HTTP variants and real WebSocket'
+ $jdk=Get-ChildItem (Join-Path $root '.tools/java') -Directory | Select-Object -First 1
+ $java=Join-Path $jdk.FullName 'bin/java.exe'
+ $env:JAVA_HOME=$jdk.FullName
+ & (Join-Path $root '.tools/apache-maven-3.9.9/bin/mvn.cmd') -f (Join-Path $root 'client/pom.xml') package -q
+ if($LASTEXITCODE){throw 'Desktop client build failed'}
+ $desktopResult=& $java -cp (Join-Path $root 'client/target/classes') lab4.client.ServiceClient '/api/time'
+ if($LASTEXITCODE -or ($desktopResult -notmatch 'time')){throw 'Desktop client HTTP request failed'}
+ Write-Host 'PASS desktop client build and request to real server'
+
  & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $launcher -Action BrokersStart -Server localhost
  if ($LASTEXITCODE) {throw 'Broker startup failed'}
  for($i=1;$i -le 3;$i++) {$jobs += (Launch 'Consumer' "CI$i")}
