@@ -3,6 +3,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Properties;
 import java.util.Scanner;
+import java.nio.charset.StandardCharsets;
 import org.apache.kafka.clients.consumer.*;
 import org.apache.kafka.clients.producer.*;
 import org.apache.kafka.common.TopicPartition;
@@ -20,7 +21,7 @@ public class KafkaChat {
             config.put("value.serializer", "org.apache.kafka.common.serialization.StringSerializer");
             config.put("acks", "all");
             try (KafkaProducer<String, String> producer = new KafkaProducer<>(config);
-                 Scanner input = new Scanner(System.in)) {
+                 Scanner input = new Scanner(System.in, StandardCharsets.UTF_8)) {
                 System.out.println("Введите сообщение. /quit — выход.");
                 int messageIndex = 0;
                 while (input.hasNextLine()) {

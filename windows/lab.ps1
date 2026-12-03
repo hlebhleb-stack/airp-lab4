@@ -112,7 +112,7 @@ function Start-KafkaClient($Role) {
  Native $script:Javac @('--release','17','-encoding','UTF-8','-cp',$classpath,'-d',$out,(Join-Path $Root 'kafka/KafkaChat.java'))
  $separator=':';if ($IsWin) { $separator=';' }
  $servers="$($script:Server):9092,$($script:Server):9094,$($script:Server):9096"
- Native $script:Java @('-Dorg.slf4j.simpleLogger.defaultLogLevel=warn','-cp',"$out$separator$classpath",'KafkaChat',$Role,$script:Name,$servers,$Group)
+ Native $script:Java @('-Dfile.encoding=UTF-8','-Dsun.stdout.encoding=UTF-8','-Dsun.stderr.encoding=UTF-8','-Dorg.slf4j.simpleLogger.defaultLogLevel=warn','-cp',"$out$separator$classpath",'KafkaChat',$Role,$script:Name,$servers,$Group)
 }
 function Get-Kafka {
  $script:KafkaHome=Join-Path $Tools 'kafka_2.12-3.7.2'
@@ -176,7 +176,7 @@ try {
  Use-Java
  switch ($Action) {
   'Server' { Start-Server }
-  'Client' { Get-Server;Build 'client';Native $script:Java @("-Dlab4.baseUrl=http://$($script:Server):8079/TimeService",'-cp',(Join-Path $Root 'client/target/classes'),'lab4.client.ServiceClient') }
+  'Client' { Get-Server;Build 'client';Native $script:Java @('-Dfile.encoding=UTF-8',"-Dlab4.baseUrl=http://$($script:Server):8079/TimeService",'-cp',(Join-Path $Root 'client/target/classes'),'lab4.client.ServiceClient') }
   'Chat' { Get-Server;Start-Process "http://$($script:Server):8079/TimeService/chat.html" }
   'Consumer' { Start-KafkaClient 'consumer' }
   'Producer' { Start-KafkaClient 'producer' }
