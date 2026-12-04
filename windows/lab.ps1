@@ -3,6 +3,7 @@ param(
  [string]$Action = 'Setup',
  [string]$Server = '',
  [string]$Name = '',
+ [string]$WebServer = '',
  [string]$Group = 'lab4-group'
 )
 $ErrorActionPreference = 'Stop'
@@ -193,12 +194,16 @@ try {
   'Status' { Get-Server;Get-Kafka;Kafka-Admin 'kafka.admin.ConsumerGroupCommand' @('--bootstrap-server',"$($script:Server):9092,$($script:Server):9094,$($script:Server):9096",'--describe','--group',$Group,'--members','--verbose') }
   'Check' {
    Get-Server
-   foreach ($port in @(8079,9092,9094,9096)) {
+   if (-not $WebServer) { $WebServer = $script:Server }
+   if ($WebServer -notmatch '^[a-zA-Z0-9][a-zA-Z0-9.-]*$') { throw 'Enter a web server IPv4 or DNS name.' }
+   $targets = @(@{Address=$WebServer;Port=8079})
+   foreach ($port in @(9092,9094,9096)) { $targets += @{Address=$script:Server;Port=$port} }
+   foreach ($target in $targets) {
     $tcp=New-Object Net.Sockets.TcpClient
-    try { $task=$tcp.ConnectAsync($script:Server,$port);if (-not $task.Wait(5000)) {throw 'timeout'};if (-not $tcp.Connected) {throw 'closed'};Write-Host "OK $($script:Server):$port" }
+    try { $task=$tcp.ConnectAsync($target.Address,$target.Port);if (-not $task.Wait(5000)) {throw 'timeout'};if (-not $tcp.Connected) {throw 'closed'};Write-Host "OK $($target.Address):$($target.Port)" }
     finally { $tcp.Dispose() }
    }
-   $response=Invoke-WebRequest -UseBasicParsing "http://$($script:Server):8079/TimeService/api/time"
+   $response=Invoke-WebRequest -UseBasicParsing "http://$($WebServer):8079/TimeService/api/time"
    Write-Host $response.Content
   }
   'Crash' {

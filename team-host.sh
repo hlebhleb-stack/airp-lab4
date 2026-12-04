@@ -17,8 +17,6 @@ if ! curl -fsS --max-time 3 http://localhost:8079/TimeService/api/time >/dev/nul
  done
  if [[ "$ready" != true ]]; then echo 'See .config/team-tomcat.log';exit 1;fi
 fi
-bash kafka/cluster.sh stop
-KAFKA_HOST="$server" bash kafka/cluster.sh start
-printf '\nWebSocket chat: http://%s:8079/TimeService/chat.html\n' "$server"
-printf 'Three bootstrap servers: %s:9092,%s:9094,%s:9096\n' "$server" "$server" "$server"
-printf '\nProducer command from the lab4 directory:\nbash kafka/chat.sh producer Gleb %s:9092,%s:9094,%s:9096 lab4-group\n' "$server" "$server" "$server"
+printf '\nWeb service: http://%s:8079/TimeService/\n' "$server"
+printf 'WebSocket chat: http://%s:8079/TimeService/chat.html\n' "$server"
+printf '\nNext: your Windows friend starts three brokers on THEIR computer.\nThen run: bash team-producer.sh THEIR_WINDOWS_IP\n'

@@ -46,18 +46,20 @@ try {
 
  & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $launcher -Action BrokersStart -Server localhost
  if ($LASTEXITCODE) {throw 'Broker startup failed'}
- for($i=1;$i -le 3;$i++) {$jobs += (Launch 'Consumer' "CI$i")}
+ & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $launcher -Action Check -Server 127.0.0.1 -WebServer localhost
+ if ($LASTEXITCODE) {throw 'Separate web and broker address check failed'}
+ for($i=1;$i -le 2;$i++) {$jobs += (Launch 'Consumer' "CI$i")}
  Wait-For {
   $good=0
-  for($i=1;$i -le 3;$i++) {
+  for($i=1;$i -le 2;$i++) {
    $file=Join-Path $logs "Consumer-CI$i.log"
    if(Test-Path $file) {
     $last=@(Get-Content $file -Encoding UTF8 | Where-Object {$_ -match 'lab4-chat-.*\]$'}) | Select-Object -Last 1
-    if($last -and ([regex]::Matches($last,'lab4-chat-')).Count -eq 2) {$good++}
+    if($last -and ([regex]::Matches($last,'lab4-chat-')).Count -eq 3) {$good++}
    }
   }
-  $good -eq 3
- } 'three consumers assigned two partitions' 120
+  $good -eq 2
+ } 'two consumers assigned three partitions' 120
  $jdk=Get-ChildItem (Join-Path $root '.tools/java') -Directory | Select-Object -First 1
  $java=Join-Path $jdk.FullName 'bin/java.exe';$javac=Join-Path $jdk.FullName 'bin/javac.exe'
  $classes=Join-Path $root '.windows/producer-test';New-Item -ItemType Directory -Force $classes | Out-Null
@@ -67,20 +69,20 @@ try {
  @('before-0','before-1','before-2','before-3','before-4','before-5','/quit') | & $java '-Dfile.encoding=UTF-8' '-Dsun.stdout.encoding=UTF-8' '-Dsun.stderr.encoding=UTF-8' '-Dorg.slf4j.simpleLogger.defaultLogLevel=warn' -cp "$classes;$libs" KafkaChat producer CIProducer 'localhost:9092,localhost:9094,localhost:9096'
  if($LASTEXITCODE){throw 'Producer failed'}
  Wait-For {
-  $good=0;for($i=1;$i -le 3;$i++){if((Get-Content (Join-Path $logs "Consumer-CI$i.log") -Raw) -match 'before-'){$good++}};$good -eq 3
- } 'all consumers received messages' 30
- $victim=Get-CimInstance Win32_Process | Where-Object {$_.Name -eq 'java.exe' -and $_.CommandLine -match 'KafkaChat\s+consumer\s+CI3\s'}
+  $good=0;for($i=1;$i -le 2;$i++){if((Get-Content (Join-Path $logs "Consumer-CI$i.log") -Raw) -match 'before-'){$good++}};$good -eq 2
+ } 'both consumers received messages' 30
+ $victim=Get-CimInstance Win32_Process | Where-Object {$_.Name -eq 'java.exe' -and $_.CommandLine -match 'KafkaChat\s+consumer\s+CI2\s'}
  if(-not $victim){throw 'Victim consumer missing'}
  $victim | ForEach-Object {Stop-Process -Id $_.ProcessId -Force}
  Wait-For {
-  $good=0;for($i=1;$i -le 2;$i++) {
+  $good=0;for($i=1;$i -le 1;$i++) {
    $last=@(Get-Content (Join-Path $logs "Consumer-CI$i.log") -Encoding UTF8 | Where-Object {$_ -match 'lab4-chat-.*\]$'}) | Select-Object -Last 1
-   if($last -and ([regex]::Matches($last,'lab4-chat-')).Count -eq 3){$good++}
-  };$good -eq 2
+   if($last -and ([regex]::Matches($last,'lab4-chat-')).Count -eq 6){$good++}
+  };$good -eq 1
  } 'automatic rebalance after forced consumer crash' 60
  @('after-0','after-1','after-2','after-3','after-4','after-5','/quit') | & $java '-Dfile.encoding=UTF-8' '-Dsun.stdout.encoding=UTF-8' '-Dsun.stderr.encoding=UTF-8' '-Dorg.slf4j.simpleLogger.defaultLogLevel=warn' -cp "$classes;$libs" KafkaChat producer CIProducer 'localhost:9092,localhost:9094,localhost:9096'
  Wait-For {
-  $good=0;for($i=1;$i -le 2;$i++){if((Get-Content (Join-Path $logs "Consumer-CI$i.log") -Raw) -match 'after-'){$good++}};$good -eq 2
+  $good=0;for($i=1;$i -le 1;$i++){if((Get-Content (Join-Path $logs "Consumer-CI$i.log") -Raw) -match 'after-'){$good++}};$good -eq 1
  } 'delivery continued after crash' 30
  Write-Host 'PASS complete native Windows flow'
 } finally {
