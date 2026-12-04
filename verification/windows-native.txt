@@ -1,12 +1,12 @@
 2026-12-04 Europe/Minsk
-GitHub Actions windows-latest, native Windows PowerShell, JDK 17
-https://github.com/hlebhleb-stack/airp-lab4/actions/runs/47204990604
+Native Windows PowerShell, JDK 17
+https://github.com/hlebhleb-stack/airp-lab4/actions/runs/47343954643
 
 PASS HTTP server
 PASS HTTP variants and real WebSocket
 PASS desktop client build and request to real server
-PASS three consumers assigned two partitions
-PASS all consumers received messages
+PASS two consumers assigned three partitions
+PASS both consumers received messages
 PASS automatic rebalance after forced consumer crash
 PASS delivery continued after crash
 PASS complete native Windows flow
